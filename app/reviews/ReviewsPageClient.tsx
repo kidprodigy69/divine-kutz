@@ -28,7 +28,7 @@ const reviews = [
   {
     name: 'Tenee Learson',
     rating: 5,
-    text: 'I highly recommend this great barber. Five stars — absolutely worth every dollar.',
+    text: 'I highly recommend this great barber. Five stars. Absolutely worth every dollar.',
     date: '1 review · 1 year ago',
     price: '$40–50',
   },
@@ -49,7 +49,7 @@ const reviews = [
   {
     name: 'Reginald Davis',
     rating: 5,
-    text: 'Great experience every single time. Keeps me looking sharp — what more can you ask for?',
+    text: 'Great experience every single time. Keeps me looking sharp. What more can you ask for?',
     date: '2 reviews · 1 year ago',
     price: '$40–50',
   },

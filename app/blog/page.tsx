@@ -27,13 +27,13 @@ export default async function BlogIndex() {
           </p>
           <h1 className="font-display text-4xl text-cream sm:text-6xl">The Grooming Blog</h1>
           <p className="mt-4 max-w-2xl text-cream-muted">
-            Honest talk on hair, skin and the barbershop — razor bumps, hairlines, waves,
+            Honest talk on hair, skin and the barbershop: razor bumps, hairlines, waves,
             beards, and everything we answer in the chair all day.
           </p>
         </div>
 
         {posts.length === 0 && (
-          <p className="text-cream-muted">The first post is on its way — check back soon.</p>
+          <p className="text-cream-muted">The first post is on its way. Check back soon.</p>
         )}
 
         {/* Latest post, featured */}

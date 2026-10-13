@@ -8,11 +8,11 @@ const serviceCategories = [
     id: 'cuts',
     category: 'Cuts',
     icon: Scissors,
-    desc: "Premium cuts for the whole family — men's, women's, teens, and kids.",
+    desc: "Premium cuts for the whole family: men's, women's, teens, and kids.",
     services: [
       { name: "Men's Kut / Beard Maintenance", price: '$50+', time: '35 min', desc: 'Full cut with complete beard shaping and maintenance.' },
-      { name: "Men's Kutz — No Beard", price: '$45+', time: '30 min', desc: 'Precision men\'s haircut without beard work.' },
-      { name: "Women's Kut", price: '$45+', time: '30 min', desc: "Women's haircut — contemporary and classic styles." },
+      { name: "Men's Kutz (No Beard)", price: '$45+', time: '30 min', desc: 'Precision men\'s haircut without beard work.' },
+      { name: "Women's Kut", price: '$45+', time: '30 min', desc: "Women's haircut, contemporary and classic styles." },
       { name: 'Teen Kut (Ages 13–16)', price: '$40+', time: '30 min', desc: 'For teens without facial hair. Latest styles.' },
       { name: "Kid's Kutz (Ages 12 & under)", price: '$30+', time: '20 min', desc: 'Kid-friendly cuts. Designs add $5+.' },
     ],
@@ -98,7 +98,7 @@ export default function ServicesPageClient() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="font-body text-sm text-cream-muted max-w-lg mx-auto"
           >
-            All prices are starting rates. Final cost varies by hair type, length, and complexity. Premium quality — always.
+            All prices are starting rates. Final cost varies by hair type, length, and complexity. Premium quality, always.
           </motion.p>
         </div>
       </section>

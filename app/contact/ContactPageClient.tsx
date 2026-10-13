@@ -8,7 +8,7 @@ import { getSupabase } from '@/lib/supabase'
 
 const services = [
   "Men's Kut / Beard Maintenance",
-  "Men's Kutz — No Beard",
+  "Men's Kutz (No Beard)",
   "Women's Kut",
   'Teen Kut',
   "Kid's Kutz",
@@ -362,7 +362,7 @@ export default function ContactPageClient() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Divine Kutz Grooming Lounge — 5513 Monroe Rd, Charlotte NC"
+              title="Divine Kutz Grooming Lounge, 5513 Monroe Rd, Charlotte NC"
             />
           </div>
         </div>

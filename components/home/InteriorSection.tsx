@@ -43,7 +43,7 @@ export default function InteriorSection() {
           >
             <Image
               src="/hero/hero-secondary.jpg"
-              alt="Divine Kutz premium barbershop interior — gold barber chairs and lounge area"
+              alt="Divine Kutz premium barbershop interior with gold barber chairs and lounge area"
               fill
               className="object-cover object-center"
               sizes="100vw"

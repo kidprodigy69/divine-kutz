@@ -10,7 +10,7 @@ const services = [
     icon: Crown,
     items: [
       { name: "Men's Kut / Beard Maintenance", price: '$50+', time: '35 min' },
-      { name: "Men's Kutz — No Beard", price: '$45+', time: '30 min' },
+      { name: "Men's Kutz (No Beard)", price: '$45+', time: '30 min' },
       { name: "Women's Kut", price: '$45+', time: '30 min' },
       { name: "Teen Kut (13–16)", price: '$40+', time: '30 min' },
       { name: "Kid's Kutz (12 & under)", price: '$30+', time: '20 min' },

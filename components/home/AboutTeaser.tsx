@@ -98,7 +98,7 @@ export default function AboutTeaser() {
             >
               <Image
                 src="/team/owner.jpg"
-                alt="John Simpson — Owner & Master Barber at Divine Kutz"
+                alt="John Simpson, Owner & Master Barber at Divine Kutz"
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 768px) 100vw, 50vw"

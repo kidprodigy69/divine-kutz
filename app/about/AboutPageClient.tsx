@@ -9,7 +9,7 @@ import { Crown, Award, Scissors, Star } from 'lucide-react'
 const achievements = [
   { icon: Crown, title: 'Master Barber', desc: 'Licensed & certified professional with decades of hands-on craft' },
   { icon: Award, title: '30+ Years', desc: 'Three decades of barbering excellence in the Charlotte community' },
-  { icon: Scissors, title: 'All Styles', desc: "Men's, women's, and kids' cuts — contemporary and classic" },
+  { icon: Scissors, title: 'All Styles', desc: "Men's, women's, and kids' cuts, contemporary and classic" },
   { icon: Star, title: '5.0 Rating', desc: 'Perfect Google score built on consistent quality and care' },
 ]
 
@@ -67,7 +67,7 @@ export default function AboutPageClient() {
               <div className="relative z-10 overflow-hidden" style={{ height: '600px' }}>
                 <Image
                   src="/team/owner.jpg"
-                  alt="John Simpson — Owner and Master Barber at Divine Kutz Charlotte NC"
+                  alt="John Simpson, Owner and Master Barber at Divine Kutz Charlotte NC"
                   fill
                   className="object-cover object-top"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -111,10 +111,10 @@ export default function AboutPageClient() {
               <div className="gold-rule w-12" />
 
               {[
-                "Divine Kutz Grooming Lounge is not your average barbershop — it is a private, luxury suite owned and operated exclusively by John Simpson himself. Every appointment is a 1-on-1 experience curated solely for you, from the moment you walk in to the moment you leave.",
+                "Divine Kutz Grooming Lounge is not your average barbershop. It is a private, luxury suite owned and operated exclusively by John Simpson himself. Every appointment is a 1-on-1 experience curated solely for you, from the moment you walk in to the moment you leave.",
                 "With over 30 years of mastery behind the chair, John brings an unmatched level of precision and intentionality to every single cut. No distractions. No crowds. Just you, your barber, and an environment built around your comfort, your style, and your standards.",
-                '"My goal has always been your complete satisfaction — and keeping you looking your absolute best." That personal commitment is why clients across the Greater Charlotte Area return again and again.',
-                'As a proud Black-owned business, Divine Kutz is a reflection of community, craft, and culture. When you book with John, you are not just getting a haircut — you are investing in an experience that honors your time and your image.',
+                '"My goal has always been your complete satisfaction, and keeping you looking your absolute best." That personal commitment is why clients across the Greater Charlotte Area return again and again.',
+                'As a proud Black-owned business, Divine Kutz is a reflection of community, craft, and culture. When you book with John, you are not just getting a haircut. You are investing in an experience that honors your time and your image.',
               ].map((para, i) => (
                 <motion.p
                   key={i}

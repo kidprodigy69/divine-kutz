@@ -51,7 +51,7 @@ export default function HeroSection() {
       <motion.div className="absolute inset-0" style={{ y: imageY }}>
         <Image
           src="/hero/hero-main.jpg"
-          alt="Divine Kutz Grooming Lounge Interior — Charlotte NC"
+          alt="Divine Kutz Grooming Lounge Interior, Charlotte NC"
           fill
           priority
           className="object-cover object-center"
