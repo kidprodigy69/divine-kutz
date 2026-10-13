@@ -14,9 +14,9 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await getPost(slug)
-  if (!post) return { title: 'Entry not found | Divine Kutz Grooming Lounge' }
+  if (!post) return { title: 'Post not found | Divine Kutz Grooming Lounge' }
   return {
-    title: `${post.title} | Divine Kutz Grooming Journal`,
+    title: `${post.title} | Divine Kutz Grooming Blog`,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: { title: post.title, description: post.excerpt, type: 'article' },
@@ -95,7 +95,7 @@ export default async function BlogPost({ params }: Props) {
           href="/blog"
           className="text-xs font-semibold uppercase tracking-[0.25em] text-gold transition-colors hover:text-gold-light"
         >
-          ← The Grooming Journal
+          ← The Grooming Blog
         </Link>
 
         <header className="mt-8 border-b border-gold/25 pb-8">
