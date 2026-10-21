@@ -130,3 +130,6 @@ body {
 /* ─── Letter spacing utilities ───────────────────────────────────────────── */
 .tracking-luxury { letter-spacing: 0.35em; }
 .tracking-widest-xl { letter-spacing: 0.5em; }
+
+/* MILO seo_kit: stops sideways scroll on iOS (body alone is not enough). */
+html { overflow-x: clip; }
