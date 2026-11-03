@@ -55,9 +55,7 @@ export default function ContactPageClient() {
     try {
       const sb = getSupabase()
       if (!sb) throw new Error('Supabase not configured')
-      const { error: sbError } = await sb
-        .from('divine_kutz_contact_submissions')
-        .insert([{ ...form, created_at: new Date().toISOString() }])
+      const { error: sbError } = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([{ ...form, created_at: new Date().toISOString() }][0]) }).then((r) => ({ error: r.ok ? null : new Error(String(r.status)) }), (e) => ({ error: e as Error }))
       if (sbError) throw sbError
       setSubmitted(true)
     } catch {
