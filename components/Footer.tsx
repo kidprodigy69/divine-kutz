@@ -112,7 +112,10 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-gold/10 py-5 px-6 flex flex-col md:flex-row items-center justify-between gap-2">
         <p className="font-body text-xs text-cream-muted/60 text-center">
-          © {new Date().getFullYear()} Divine Kutz Grooming Lounge. All rights reserved.
+          © {new Date().getFullYear()} Divine Kutz Grooming Lounge. All rights reserved.{' '}
+          <Link href="/privacy" className="hover:text-gold transition-colors underline-offset-2 hover:underline">
+            Privacy Policy
+          </Link>
         </p>
         <p className="font-body text-xs text-cream-muted/40 text-center">
           5513 Monroe Rd · Charlotte, NC 28212

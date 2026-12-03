@@ -249,10 +249,12 @@ export default function ContactPageClient() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
+                      <label htmlFor="contact-name" className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
                         Name <span className="text-gold">*</span>
                       </label>
                       <input
+                        id="contact-name"
+                        name="name"
                         type="text"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -262,10 +264,12 @@ export default function ContactPageClient() {
                       />
                     </div>
                     <div>
-                      <label className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
+                      <label htmlFor="contact-phone" className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
                         Phone
                       </label>
                       <input
+                        id="contact-phone"
+                        name="phone"
                         type="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -276,10 +280,12 @@ export default function ContactPageClient() {
                   </div>
 
                   <div>
-                    <label className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
+                    <label htmlFor="contact-email" className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
                       Email <span className="text-gold">*</span>
                     </label>
                     <input
+                      id="contact-email"
+                      name="email"
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -290,10 +296,12 @@ export default function ContactPageClient() {
                   </div>
 
                   <div>
-                    <label className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
+                    <label htmlFor="contact-service" className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
                       Service Interest
                     </label>
                     <select
+                      id="contact-service"
+                      name="service"
                       value={form.service}
                       onChange={(e) => setForm({ ...form, service: e.target.value })}
                       className={`${inputClass} appearance-none cursor-pointer`}
@@ -306,10 +314,12 @@ export default function ContactPageClient() {
                   </div>
 
                   <div>
-                    <label className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
+                    <label htmlFor="contact-message" className="font-body text-[11px] text-cream-muted tracking-wide uppercase block mb-2">
                       Message <span className="text-gold">*</span>
                     </label>
                     <textarea
+                      id="contact-message"
+                      name="message"
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       placeholder="Tell us what you need…"
@@ -330,6 +340,13 @@ export default function ContactPageClient() {
                   >
                     {submitting ? 'Sending…' : 'Send Message'}
                   </button>
+
+                  <p className="font-body text-[11px] text-cream-muted/50 text-center">
+                    We&apos;ll only use this to get back to you.{' '}
+                    <a href="/privacy" className="text-gold hover:underline">
+                      Privacy policy
+                    </a>
+                  </p>
 
                   <p className="font-body text-[11px] text-cream-muted/50 text-center">
                     For immediate booking, use{' '}
