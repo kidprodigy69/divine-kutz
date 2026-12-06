@@ -4,83 +4,62 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 
+// Uneven wall: each print at its own size on a 12-column grid.
 const works = [
-  { src: '/gallery/IMG_7054.JPG', alt: 'Fresh cut, Divine Kutz Charlotte', span: 'row-span-2' },
-  { src: '/gallery/IMG_7069.JPG', alt: 'Intricate hair design, Divine Kutz Charlotte', span: '' },
-  { src: '/gallery/IMG_8456.JPG', alt: 'Clean fade and beard, Divine Kutz Charlotte', span: '' },
-  { src: '/gallery/IMG_8458.JPG', alt: 'Precision fade, Divine Kutz Charlotte', span: '' },
-  { src: '/portfolio/work-sample-4.jpg', alt: 'Signature locs with taper, Divine Kutz Charlotte', span: 'row-span-2' },
-  { src: '/gallery/IMG_8459.JPG', alt: '360 waves with skin fade, Divine Kutz Charlotte', span: '' },
+  { src: '/gallery/IMG_8459.JPG', alt: '360 waves with a skin fade', cap: 'Waves & skin fade', cls: 'col-span-12 md:col-span-5 md:row-span-2 aspect-[4/5] md:aspect-auto' },
+  { src: '/gallery/IMG_7069.JPG', alt: 'Kid’s cut with a freehand design', cap: 'Freehand design', cls: 'col-span-6 md:col-span-4 aspect-[4/5]' },
+  { src: '/gallery/IMG_8456.JPG', alt: 'Taper with a full beard line-up', cap: 'Taper & beard', cls: 'col-span-6 md:col-span-3 aspect-[3/4] md:mt-16' },
+  { src: '/portfolio/work-sample-4.jpg', alt: 'Locs styled up with a clean taper', cap: 'Locs & taper', cls: 'col-span-6 md:col-span-3 aspect-[3/4]' },
+  { src: '/gallery/gallery-6.jpg', alt: 'Blonde curl top with a part design', cap: 'Color & design', cls: 'col-span-6 md:col-span-4 aspect-[4/5] md:-mt-16' },
+  { src: '/gallery/gallery-2.jpg', alt: 'Braids with a fresh line-up', cap: 'Braids & line-up', cls: 'col-span-6 md:col-span-4 aspect-[4/5]' },
+  { src: '/gallery/gallery-5.jpg', alt: 'Little guy’s first fade', cap: 'Kids’ kutz', cls: 'col-span-6 md:col-span-4 aspect-[4/5] md:mt-12' },
+  { src: '/portfolio/work-sample-1.jpg', alt: 'Curly top with a drop fade', cap: 'Curls & drop fade', cls: 'col-span-12 md:col-span-4 aspect-[4/5] md:aspect-[4/5]' },
 ]
 
 export default function WorkSamples() {
   return (
-    <section className="bg-onyx py-24 md:py-36 relative">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-          <div>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="font-body text-xs text-gold tracking-luxury uppercase mb-3"
-            >
-              Portfolio
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-display text-5xl md:text-6xl font-black text-cream leading-tight"
-            >
-              The Work
-              <br />
-              <span className="text-gold">Speaks.</span>
-            </motion.h2>
-          </div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+    <section className="bg-onyx py-28 md:py-44">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="mb-14 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between">
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.7 }}
+            className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-black leading-[0.98] tracking-[-0.02em] text-cream"
           >
-            <Link
-              href="/gallery"
-              className="group inline-flex items-center gap-2 font-body text-xs text-gold tracking-luxury uppercase border-b border-gold/40 hover:border-gold pb-1 transition-colors"
-            >
-              Full Gallery →
-            </Link>
-          </motion.div>
+            Fresh out the chair.
+          </motion.h2>
+          <Link
+            href="/gallery"
+            className="group inline-flex items-center gap-3 self-start bg-cream/10 px-6 py-4 font-body text-sm font-semibold text-cream transition-colors duration-300 hover:bg-gold hover:text-onyx md:self-auto"
+          >
+            Full gallery
+            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </Link>
         </div>
 
-        {/* Portrait grid — natural image height, no cropping */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {works.map(({ src, alt }, i) => (
-            <motion.div
+        <div className="grid grid-cols-12 gap-3 md:gap-5">
+          {works.map(({ src, alt, cap, cls }, i) => (
+            <motion.figure
               key={src}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="relative overflow-hidden group"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.7, delay: (i % 3) * 0.08 }}
+              className={`group relative overflow-hidden bg-charcoal ${cls}`}
             >
               <Image
                 src={src}
-                alt={alt}
-                width={600}
-                height={800}
-                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                alt={`${alt}, Divine Kutz Charlotte`}
+                fill
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 sizes="(max-width: 768px) 50vw, 33vw"
               />
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-onyx/0 group-hover:bg-onyx/40 transition-colors duration-400" />
-              <div className="absolute inset-0 border border-gold/0 group-hover:border-gold/30 transition-all duration-400" />
-              <div className="absolute top-3 left-3 w-5 h-5 border-t border-l border-gold/0 group-hover:border-gold/60 transition-all duration-400" />
-              <div className="absolute bottom-3 right-3 w-5 h-5 border-b border-r border-gold/0 group-hover:border-gold/60 transition-all duration-400" />
-            </motion.div>
+              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-onyx/80 px-4 py-3 font-body text-sm text-cream opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                {cap}
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
       </div>

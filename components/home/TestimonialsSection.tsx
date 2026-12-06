@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Star, Quote } from 'lucide-react'
+import { Star } from 'lucide-react'
 
 const reviews = [
   {
@@ -43,98 +43,72 @@ const reviews = [
 ]
 
 export default function TestimonialsSection() {
+  const [lead, ...rest] = [reviews[1], ...reviews.filter((_, i) => i !== 1)]
   return (
-    <section className="bg-charcoal py-24 md:py-36 relative overflow-hidden">
-      {/* Background gold radial */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 opacity-[0.04] pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse, #C9A227, transparent 70%)' }}
-      />
-
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
+    <section className="bg-charcoal py-28 md:py-44">
+      <div className="mx-auto grid max-w-[1400px] gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="font-body text-xs text-gold tracking-luxury uppercase mb-3"
+            transition={{ duration: 0.7 }}
+            className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-black leading-[0.98] tracking-[-0.02em] text-cream"
           >
-            Client Love
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
+            What Charlotte says.
+          </motion.h2>
+          <motion.figure
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-display text-5xl md:text-6xl font-black text-cream"
+            className="mt-10"
           >
-            What Charlotte
-            <br />
-            <span className="text-gold">Is Saying.</span>
-          </motion.h2>
-        </div>
-
-        {/* Review grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {reviews.map(({ name, rating, text, price }, i) => (
-            <motion.div
-              key={name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="glass-card p-6 flex flex-col gap-4 group hover:-translate-y-1 transition-transform duration-300"
-            >
-              {/* Quote icon */}
-              <Quote size={20} className="text-gold/40" />
-
-              {/* Stars */}
-              <div className="flex items-center gap-1">
-                {[...Array(rating)].map((_, j) => (
-                  <Star key={j} size={12} className="fill-gold text-gold" />
-                ))}
-              </div>
-
-              {/* Text */}
-              <p className="font-body text-sm text-cream-muted leading-relaxed flex-1">
-                &ldquo;{text}&rdquo;
-              </p>
-
-              {/* Footer */}
-              <div className="pt-3 border-t border-gold/10 flex items-center justify-between">
-                <div>
-                  <p className="font-body text-xs font-semibold text-cream">{name}</p>
-                  <p className="font-body text-[10px] text-gold tracking-wide mt-0.5">Google Review</p>
-                </div>
-                {price && (
-                  <span className="font-body text-[10px] text-cream-muted border border-gold/20 px-2 py-1">
-                    {price}
-                  </span>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Google link */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-center mt-12"
-        >
-          <a
-            href="https://www.google.com/search?q=Divine+Kutz+Grooming+Lounge+Charlotte+NC"
+            <div className="flex gap-1">
+              {[...Array(5)].map((_, j) => (
+                <Star key={j} size={18} className="fill-gold text-gold" />
+              ))}
+            </div>
+            <blockquote className="mt-5 font-display text-2xl italic leading-snug text-gold md:text-4xl">
+              &ldquo;{lead.text}&rdquo;
+            </blockquote>
+            <figcaption className="mt-5 font-body text-base text-cream">{lead.name}, Google review</figcaption>
+          </motion.figure>
+          <motion.a
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            href="https://maps.google.com/?cid=13202163927238241628"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-body text-xs text-gold tracking-luxury uppercase border-b border-gold/40 hover:border-gold pb-1 transition-colors"
+            className="group mt-10 inline-flex items-center gap-3 bg-cream/10 px-6 py-4 font-body text-sm font-semibold text-cream transition-colors duration-300 hover:bg-gold hover:text-onyx"
           >
-            Read All Reviews on Google →
-          </a>
-        </motion.div>
+            All reviews on Google
+            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </motion.a>
+        </div>
+
+        <ul className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-7">
+          {rest.map(({ name, text }, i) => (
+            <motion.li
+              key={name}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: (i % 2) * 0.08 }}
+              className="bg-onyx/70 p-7 transition-colors duration-300 hover:bg-onyx"
+            >
+              <div className="flex gap-1">
+                {[...Array(5)].map((_, j) => (
+                  <Star key={j} size={13} className="fill-gold text-gold" />
+                ))}
+              </div>
+              <p className="mt-4 font-body text-base leading-relaxed text-cream">&ldquo;{text}&rdquo;</p>
+              <p className="mt-4 font-body text-sm text-cream-muted">{name}</p>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   )

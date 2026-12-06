@@ -38,31 +38,31 @@ export default function Navigation() {
         transition={{ duration: 0.8, ease: [0.215, 0.61, 0.355, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-onyx/95 backdrop-blur-md border-b border-gold/10 py-3'
-            : 'bg-gradient-to-b from-black/70 to-transparent py-5'
+            ? 'bg-onyx/95 py-3'
+            : 'bg-transparent py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="relative z-10 shrink-0">
             <Image
-              src="/logo/logo.png"
+              src="/logo/logo-transparent.png"
               alt="Divine Kutz"
-              width={64}
+              width={78}
               height={64}
-              className="h-12 w-12 md:h-16 md:w-16 object-contain"
+              className="h-11 w-auto md:h-14 object-contain transition-transform duration-500 hover:scale-105"
               priority
             />
           </Link>
 
           {/* Desktop links */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-7">
             {links.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className={`font-body text-xs tracking-luxury uppercase transition-colors duration-200 relative group ${
-                  pathname === href ? 'text-gold' : 'text-cream-muted hover:text-cream'
+                className={`font-body text-[13px] tracking-[0.18em] uppercase transition-colors duration-200 relative group ${
+                  pathname === href ? 'text-gold' : 'text-cream hover:text-gold-light'
                 }`}
               >
                 {label}
@@ -80,14 +80,14 @@ export default function Navigation() {
             href="https://booksy.com/en-us/534283_divine-kutz-grooming-lounge_barber-shop_26844_charlotte#ba_s=seo"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-onyx font-body font-bold text-xs tracking-luxury uppercase px-5 py-3 transition-all duration-300 hover:shadow-[0_0_20px_rgba(201,162,39,0.4)]"
+            className="hidden lg:inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-onyx font-body font-bold text-[13px] tracking-[0.16em] uppercase px-5 py-3 transition-all duration-300 active:scale-[0.98]"
           >
             Book Now
           </a>
 
           {/* Mobile menu toggle */}
           <button
-            className="md:hidden text-cream p-1"
+            className="lg:hidden text-cream p-1"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -106,8 +106,8 @@ export default function Navigation() {
             transition={{ duration: 0.4, ease: [0.215, 0.61, 0.355, 1] }}
             className="fixed inset-0 z-40 bg-onyx flex flex-col"
           >
-            <div className="flex items-center justify-between px-6 py-5 border-b border-gold/10">
-              <Image src="/logo/logo.png" alt="Divine Kutz" width={52} height={52} className="h-12 w-12 object-contain" />
+            <div className="flex items-center justify-between px-6 py-5">
+              <Image src="/logo/logo-transparent.png" alt="Divine Kutz" width={60} height={50} className="h-11 w-auto object-contain" />
               <button onClick={() => setOpen(false)} className="text-cream p-1">
                 <X size={22} />
               </button>

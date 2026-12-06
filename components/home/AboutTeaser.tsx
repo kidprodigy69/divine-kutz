@@ -4,124 +4,58 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 
+const up = (d: number) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.7, delay: d },
+})
+
 export default function AboutTeaser() {
   return (
-    <section className="relative overflow-hidden bg-onyx py-24 md:py-36">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-0 items-stretch min-h-[580px]">
+    <section className="relative overflow-hidden bg-onyx py-28 md:py-44">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-16">
+        <motion.div {...up(0)} className="relative aspect-[4/5] overflow-hidden lg:col-span-5">
+          <Image
+            src="/team/owner.jpg"
+            alt="John Simpson, owner and master barber at Divine Kutz"
+            fill
+            className="object-cover object-center grayscale transition-all duration-700 hover:scale-[1.03] hover:grayscale-0"
+            sizes="(max-width: 1024px) 100vw, 40vw"
+          />
+        </motion.div>
 
-          {/* Left — text */}
-          <div className="flex flex-col justify-center pr-0 md:pr-16 relative z-10 order-2 md:order-1 pt-12 md:pt-0">
-            <motion.p
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="font-body text-xs text-gold tracking-luxury uppercase mb-4"
+        <div className="lg:col-span-6 lg:col-start-7">
+          <motion.h2
+            {...up(0.05)}
+            className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-black leading-[0.98] tracking-[-0.02em] text-cream"
+          >
+            Thirty years of pure craft.
+          </motion.h2>
+          <motion.p {...up(0.12)} className="mt-8 max-w-xl font-body text-lg leading-relaxed text-cream">
+            John Simpson, owner of Divine Kutz, has spent over 30 years mastering men&apos;s, women&apos;s
+            and kids&apos; styles. As a licensed master barber, his passion for the craft drives every cut.
+          </motion.p>
+          <motion.blockquote
+            {...up(0.2)}
+            className="mt-8 max-w-xl font-display text-2xl italic leading-snug text-gold md:text-3xl"
+          >
+            &ldquo;My goal is always customer satisfaction, and keeping you looking your best.&rdquo;
+          </motion.blockquote>
+          <motion.p {...up(0.26)} className="mt-4 font-body text-base text-cream-muted">
+            John Simpson, owner and master barber
+          </motion.p>
+          <motion.div {...up(0.32)} className="mt-10">
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-3 bg-cream/10 px-6 py-4 font-body text-sm font-semibold text-cream transition-colors duration-300 hover:bg-gold hover:text-onyx"
             >
-              Meet The Owner
-            </motion.p>
-
-            <motion.h2
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="font-display text-5xl md:text-6xl lg:text-7xl font-black text-cream leading-[0.95] mb-8"
-            >
-              30 Years
-              <br />
-              <span className="text-gold">of Pure</span>
-              <br />
-              Craft.
-            </motion.h2>
-
-            <div className="gold-rule w-16 mb-8" />
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="font-body text-sm text-cream-muted leading-relaxed mb-4 max-w-md"
-            >
-              John Simpson, Owner of Divine Kutz, has dedicated over 30 years to mastering
-              today&apos;s men&apos;s, women&apos;s, and kids&apos; latest hairstyles. As a licensed
-              Master Barber, his passion for the art drives every cut.
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="font-body text-sm text-cream-muted leading-relaxed mb-10 max-w-md"
-            >
-              &ldquo;My goal is always customer satisfaction, and keeping you looking your best.&rdquo;
-              Complimentary beverages, snacks, and free parking make every visit a luxury experience.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.5 }}
-              className="flex items-center gap-4"
-            >
-              <Link
-                href="/about"
-                className="group inline-flex items-center gap-2 font-body text-xs text-gold tracking-luxury uppercase border-b border-gold/40 hover:border-gold pb-1 transition-colors"
-              >
-                Our Story
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </Link>
-            </motion.div>
-          </div>
-
-          {/* Right — image with gold frame effect */}
-          <div className="relative order-1 md:order-2 h-[360px] md:h-auto">
-            {/* Offset gold border */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="absolute top-4 right-0 left-8 bottom-0 border border-gold/30 z-0"
-            />
-            {/* Image container */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.1 }}
-              className="relative z-10 h-full"
-            >
-              <Image
-                src="/team/owner.jpg"
-                alt="John Simpson, Owner & Master Barber at Divine Kutz"
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-onyx/60 via-transparent to-transparent" />
-              {/* Name badge */}
-              <div className="absolute bottom-6 left-6 right-6">
-                <p className="font-display text-xl font-bold text-cream">John Simpson</p>
-                <p className="font-body text-xs text-gold tracking-luxury uppercase mt-1">Owner · Master Barber · 30+ Years</p>
-              </div>
-            </motion.div>
-          </div>
+              Our story
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
+          </motion.div>
         </div>
       </div>
-
-      {/* Background accent element */}
-      <div
-        className="absolute top-0 right-0 w-1/3 h-full opacity-[0.02] pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse at right, #C9A227, transparent 70%)',
-        }}
-      />
     </section>
   )
 }
